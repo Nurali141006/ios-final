@@ -1,68 +1,71 @@
-# Clothing Store — магазин одежды на Flutter
+# Clothing Store — Flutter Shopping App
 
-Учебный финальный проект: мобильный магазин одежды.
-Товары загружаются из открытого REST API [Fake Store API](https://fakestoreapi.com)
-(категории `men's clothing` и `women's clothing`).
+Final course project: a mobile clothing store built with Flutter.
+Products are loaded from the public REST API [DummyJSON](https://dummyjson.com)
+(clothing, shoes and bags categories: `mens-shirts`, `tops`, `womens-dresses`,
+`mens-shoes`, `womens-shoes`, `womens-bags`).
+
+> The app's interface is in Russian.
 
 <!--
-Скриншоты: положите файлы в docs/screenshots/ и раскомментируйте блок.
+Screenshots: put the files into docs/screenshots/ and uncomment this block.
 
-| Каталог | Товар | Корзина | Тёмная тема |
+| Catalog | Product | Cart | Dark theme |
 |---|---|---|---|
 | ![](docs/screenshots/catalog.png) | ![](docs/screenshots/product.png) | ![](docs/screenshots/cart.png) | ![](docs/screenshots/dark.png) |
 -->
 
-## Возможности
+## Features
 
-### 🎁 Акция «Купи 5 — плати за 4»
-На каждые 5 штук в корзине самая дешёвая штука — бесплатно (10 штук → 2 бесплатно).
-В корзине — полоска прогресса «до подарка ещё N товаров», метка «в подарок» у товара,
-зачёркнутая цена и строка скидки в итогах.
+### 🎁 "Buy 5 — Pay for 4" promotion
+For every 5 items in the cart, the cheapest one is free (10 items → 2 free).
+The cart shows a progress bar ("N more items until your gift"), a "gift" label
+on the free item, a crossed-out price and a discount line in the totals.
 
-### Магазин
-- [x] **Каталог** с загрузкой из API и тремя состояниями: загрузка → список → ошибка с кнопкой «Повторить»
-- [x] **Pull-to-Refresh** в каталоге
-- [x] **Фильтр по категориям** (Все / Мужчинам / Женщинам) и **сортировка** (цена, рейтинг)
-- [x] **Поиск с debounce** (400 мс) по названию и категории
-- [x] **Быстрое добавление в корзину** прямо с карточки
-- [x] **Экран товара** с Hero-анимацией картинки
-- [x] **Избранное** ♡ — сохраняется на диск и открывается даже без интернета
-- [x] **Корзина**: изменение количества, удаление свайпом, очистка, оформление заказа
-- [x] **Вход** через API, токен хранится в `flutter_secure_storage` (Keychain / Keystore)
+### Store
+- [x] **Catalog** loaded from the API with three states: loading → list → error with a **Retry** button
+- [x] **Pull-to-Refresh** in the catalog
+- [x] **Category filter** (All / Shirts / Tops / Dresses / Shoes / Bags) and **sorting** (price, rating)
+- [x] **Search with debounce** (400 ms) by title and category (in English and Russian)
+- [x] **Quick add to cart** right from the product card
+- [x] **Product screen** with a Hero animation and a **photo carousel** (PageView with page dots)
+- [x] **Favorites** ♡ — saved to disk and available even offline
+- [x] **Cart**: change quantity, swipe to delete, clear, checkout
+- [x] **Login** via the API; the token is stored in `flutter_secure_storage` (Keychain / Keystore)
 
-### Интерфейс
-- [x] **Нижняя навигация**: Каталог / Избранное / Корзина / Профиль со счётчиками
-- [x] **Профиль**: аккаунт, статистика, выбор темы (светлая / системная / тёмная)
-- [x] **Тема** сохраняется и загружается до `runApp()`
-- [x] **Адаптивная вёрстка** без overflow — проверено тестами на 320×568, 568×320 и 1024×768
-- [x] **Синхронизация между экранами**: счётчики на вкладках обновляются мгновенно
-- [x] **Сохранение корзины** — переживает полный перезапуск приложения
-- [x] **GoRouter** и **deep link** `narxoz://store/product/<id>`
-- [x] **Своя иконка и splash-экран**
+### Interface
+- [x] **Bottom navigation**: Catalog / Favorites / Cart / Profile with count badges
+- [x] **Profile**: account, statistics, theme picker (light / system / dark)
+- [x] **Theme** is saved and loaded before `runApp()`
+- [x] **Responsive layout** with no overflow — verified by tests at 320×568, 568×320 and 1024×768
+- [x] **Cross-screen sync**: tab badges update instantly
+- [x] **Persistent cart** — survives a full app restart
+- [x] **GoRouter** and **deep link** `narxoz://store/product/<id>`
+- [x] **Custom app icon and splash screen**
 
-## Структура проекта
+## Project structure
 
 ```
 lib/
-├── main.dart                 # точка входа: чтение данных с диска до runApp(), провайдеры
-├── models/                   # данные и чистая логика
+├── main.dart                 # entry point: reads saved data before runApp(), sets up providers
+├── models/                   # data and pure logic
 │   ├── product.dart          #   Product, Rating + JSON
 │   ├── cart_item.dart        #   CartItem + JSON
-│   └── cart_promotion.dart   #   расчёт акции «Купи 5 — плати за 4»
-├── services/                 # работа с внешним миром
-│   ├── api_service.dart      #   HTTP-запросы к Fake Store API
-│   ├── storage_service.dart  #   SharedPreferences: корзина, избранное, тема
-│   └── secure_storage_service.dart  # зашифрованное хранение токена
-├── providers/                # состояние приложения (ChangeNotifier)
-│   ├── products_provider.dart  # каталог, загрузка, поиск, фильтр, сортировка
-│   ├── cart_provider.dart      # корзина и скидка
-│   ├── favorites_provider.dart # избранное
-│   ├── theme_provider.dart     # тема
-│   └── auth_provider.dart      # вход / выход
+│   └── cart_promotion.dart   #   "Buy 5 — Pay for 4" calculation
+├── services/                 # talking to the outside world
+│   ├── api_service.dart      #   HTTP requests to DummyJSON
+│   ├── storage_service.dart  #   SharedPreferences: cart, favorites, theme
+│   └── secure_storage_service.dart  # encrypted token storage
+├── providers/                # app state (ChangeNotifier)
+│   ├── products_provider.dart  # catalog, loading, search, filter, sorting
+│   ├── cart_provider.dart      # cart and discount
+│   ├── favorites_provider.dart # favorites
+│   ├── theme_provider.dart     # theme
+│   └── auth_provider.dart      # login / logout
 ├── router/
-│   └── app_router.dart       # маршруты, нижняя навигация, deep links
-├── screens/                  # экраны
-│   ├── main_shell.dart       #   каркас с нижней навигацией
+│   └── app_router.dart       # routes, bottom navigation, deep links
+├── screens/                  # screens
+│   ├── main_shell.dart       #   shell with bottom navigation
 │   ├── catalog_screen.dart
 │   ├── product_detail_screen.dart
 │   ├── favorites_screen.dart
@@ -70,95 +73,96 @@ lib/
 │   ├── profile_screen.dart
 │   └── login_screen.dart
 ├── theme/
-│   └── app_theme.dart        # единая светлая и тёмная тема
+│   └── app_theme.dart        # shared light and dark theme
 ├── utils/
-│   └── formatters.dart       # цена, категории, склонение «1 товар / 5 товаров»
-└── widgets/                  # переиспользуемые виджеты
+│   └── formatters.dart       # price, category labels, Russian plural forms
+└── widgets/                  # reusable widgets
 ```
 
-## Архитектура
+## Architecture
 
 ```
 UI (screens, widgets)
-   │  context.watch / select — в build, перерисовка при изменениях
-   │  context.read           — в обработчиках нажатий
+   │  context.watch / select — in build(), rebuilds on changes
+   │  context.read           — in tap handlers
    ▼
-Providers (ChangeNotifier)  — состояние и логика
+Providers (ChangeNotifier)  — state and logic
    ▼
 Services                    — HTTP, SharedPreferences, Secure Storage
    ▼
 Models                      — Product.fromJson / toJson
 ```
 
-## Маршруты
+## Routes
 
-| Адрес | Экран |
+| Path | Screen |
 |---|---|
-| `/` | Каталог (вкладка) |
-| `/product/:id` | Товар внутри вкладки «Каталог» |
-| `/favorites` | Избранное (вкладка) |
-| `/favorites/product/:id` | Товар внутри вкладки «Избранное» |
-| `/cart` | Корзина (вкладка) |
-| `/profile` | Профиль (вкладка) |
-| `/login` | Вход — поверх нижней навигации |
+| `/` | Catalog (tab) |
+| `/product/:id` | Product inside the Catalog tab |
+| `/favorites` | Favorites (tab) |
+| `/favorites/product/:id` | Product inside the Favorites tab |
+| `/cart` | Cart (tab) |
+| `/profile` | Profile (tab) |
+| `/login` | Login — shown above the bottom navigation |
 
-## Технологии
+## Tech stack
 
-| Пакет | Назначение |
+| Package | Purpose |
 |---|---|
-| `provider` | управление состоянием |
-| `http` | запросы к REST API |
-| `shared_preferences` | хранение корзины, избранного и темы |
-| `flutter_secure_storage` | зашифрованное хранение токена |
-| `go_router` | навигация и deep links |
-| `flutter_launcher_icons` | генерация иконки (dev) |
-| `flutter_native_splash` | генерация splash-экрана (dev) |
+| `provider` | state management |
+| `http` | REST API requests |
+| `shared_preferences` | storing cart, favorites and theme |
+| `flutter_secure_storage` | encrypted token storage |
+| `go_router` | navigation and deep links |
+| `flutter_launcher_icons` | app icon generation (dev) |
+| `flutter_native_splash` | splash screen generation (dev) |
 
-## Запуск
+## Getting started
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-> На Windows для сборки с плагинами нужно включить «Режим разработчика»
+> On Windows, building with plugins requires Developer Mode
 > (`start ms-settings:developers`).
 
-**Тестовый аккаунт** (Fake Store API): `mor_2314` / `83r5^_`
-На экране входа есть кнопка «Заполнить тестовым аккаунтом».
+**Test account** (DummyJSON): `emilys` / `emilyspass`
+The login screen has a button that fills in the test account.
 
-## Проверка deep link
+## Testing deep links
 
 ```bash
 # Android
-adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/1"
+adb shell am start -a android.intent.action.VIEW -d "narxoz://store/product/83"
 
-# iOS-симулятор
-xcrun simctl openurl booted "narxoz://store/product/1"
+# iOS Simulator
+xcrun simctl openurl booted "narxoz://store/product/83"
 ```
 
-Одежда в API — товары с id **1–4** и **15–20**. Для других id откроется «Товар не найден».
+Clothing items in the API have ids **83–92**, **162–166**, **172–181** and **185–189**.
+Any other id opens a "Product not found" screen.
 
-## Тесты
+## Tests
 
 ```bash
 flutter test
 ```
 
-69 тестов. Покрыто: разбор JSON (`int`/`double` цена), логика корзины и её
-сохранение, расчёт акции, избранное, тема, поиск и debounce, вход и хранение
-токена, маршруты и deep links (с фейковым HTTP-клиентом).
+75 tests covering: JSON parsing (`int`/`double` price), cart logic and
+persistence, the promotion calculation, favorites, theme, search and debounce,
+login and token storage, routes and deep links (using a fake HTTP client).
 
-`test/layout_test.dart` открывает каждый экран на маленьком телефоне,
-в альбомной ориентации и на планшете, с обычным и крупным шрифтом —
-и падает, если где-то есть RenderFlex overflow.
+`test/layout_test.dart` opens every screen on a small phone, in landscape and
+on a tablet, with normal and large text — and fails if any RenderFlex overflow
+occurs.
 
-## Перегенерация иконки и splash
+## Regenerating the icon and splash screen
 
 ```bash
 dart run flutter_launcher_icons
 dart run flutter_native_splash:create
 ```
 
-Настройки — в `flutter_launcher_icons.yaml` и `flutter_native_splash.yaml`,
-исходные картинки — в `assets/icon/`.
+Settings are in `flutter_launcher_icons.yaml` and `flutter_native_splash.yaml`;
+source images are in `assets/icon/`.
