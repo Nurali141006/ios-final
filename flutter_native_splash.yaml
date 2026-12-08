@@ -1,0 +1,14 @@
+# Генерация splash-экрана: dart run flutter_native_splash:create
+# Splash показывается системой, пока запускается Flutter-движок.
+flutter_native_splash:
+  color: "#3F51B5"
+  image: "assets/icon/splash_logo.png"
+
+  # Android 12+ рисует splash по-своему: иконка в круге по центру.
+  android_12:
+    color: "#3F51B5"
+    image: "assets/icon/splash_logo.png"
+
+  android: true
+  ios: true
+  web: false

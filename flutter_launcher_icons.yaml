@@ -1,0 +1,15 @@
+# Генерация иконки приложения: dart run flutter_launcher_icons
+# Исходник: assets/icon/app_icon.png (1024x1024).
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+
+  android: true
+  # Адаптивная иконка (Android 8+): фон + передний план,
+  # лаунчер сам обрезает её в круг / квадрат / капсулу.
+  adaptive_icon_background: "#3F51B5"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  min_sdk_android: 24
+
+  ios: true
+  # App Store не принимает иконки с прозрачностью.
+  remove_alpha_ios: true
