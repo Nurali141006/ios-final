@@ -9,7 +9,6 @@ import 'package:final_project/providers/auth_provider.dart';
 import 'package:final_project/services/api_service.dart';
 import 'package:final_project/services/secure_storage_service.dart';
 
-/// Фейковый сервер входа: принимает только тестовый аккаунт.
 final _fakeAuthClient = MockClient((request) async {
   final body = jsonDecode(request.body) as Map<String, dynamic>;
   if (body['username'] == 'emilys' && body['password'] == 'emilyspass') {
@@ -57,7 +56,6 @@ void main() {
     final storage = SecureStorageService();
     await _auth(storage).login('emilys', 'emilyspass');
 
-    // «Перезапуск»: читаем сессию, как в main().
     final restored = AuthProvider(
       secureStorage: storage,
       initialSession: await storage.readSession(),

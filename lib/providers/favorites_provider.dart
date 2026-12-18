@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
 
-/// Избранные товары. Храним сами товары (а не только id),
-/// поэтому экран «Избранное» работает даже без интернета.
 class FavoritesProvider extends ChangeNotifier {
   final StorageService? _storage;
   final Map<int, Product> _items = {};
@@ -23,7 +21,6 @@ class FavoritesProvider extends ChangeNotifier {
 
   Product? findById(int productId) => _items[productId];
 
-  /// Добавляет в избранное или убирает, если товар уже там.
   void toggle(Product product) {
     if (_items.remove(product.id) == null) {
       _items[product.id] = product;

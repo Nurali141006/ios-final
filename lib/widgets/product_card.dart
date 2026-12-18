@@ -9,8 +9,6 @@ import 'favorite_button.dart';
 import 'product_image.dart';
 import 'rating_view.dart';
 
-/// Карточка товара в сетке: фото с сердечком, название, рейтинг,
-/// цена и кнопка быстрого добавления в корзину.
 class ProductCard extends StatelessWidget {
   final Product product;
   final VoidCallback? onTap;
@@ -28,8 +26,6 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Expanded: фото занимает всё место, оставшееся после текста.
-            // Поэтому карточка не переполняется при любой ширине экрана.
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(6),
@@ -57,7 +53,6 @@ class ProductCard extends StatelessWidget {
                 children: [
                   Text(
                     product.title,
-                    // Длинные названия обрезаем, а не растягиваем карточку.
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium?.copyWith(
@@ -71,7 +66,6 @@ class ProductCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        // FittedBox: длинная цена уменьшится, а не вылезет.
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
@@ -97,7 +91,6 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-/// Кнопка «+ в корзину» на карточке. Показывает, сколько штук уже в корзине.
 class _QuickAddButton extends StatelessWidget {
   final Product product;
 

@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 
-/// Единая тема приложения. Все экраны берут цвета и формы отсюда,
-/// поэтому оформление одинаковое и меняется в одном месте.
 class AppTheme {
-  AppTheme._(); // только статические методы — объект не нужен
+  AppTheme._();
 
-  /// Основной цвет — тот же индиго, что на иконке и splash-экране.
   static const Color seedColor = Color(0xFF3F51B5);
 
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
 
   static ThemeData _build(Brightness brightness) {
-    // Material 3 сам строит всю палитру из одного цвета.
     final scheme = ColorScheme.fromSeed(
       seedColor: seedColor,
       brightness: brightness,
@@ -26,7 +22,6 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: scheme.surface,
         foregroundColor: scheme.onSurface,
-        // Не меняем цвет AppBar при прокрутке — выглядит чище.
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(

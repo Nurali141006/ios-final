@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../models/cart_promotion.dart';
 
-/// Яркий баннер акции в каталоге.
 class PromoBanner extends StatelessWidget {
   const PromoBanner({super.key});
 
@@ -34,7 +33,6 @@ class PromoBanner extends StatelessWidget {
             child: const Icon(Icons.redeem, color: Colors.white, size: 28),
           ),
           const SizedBox(width: 14),
-          // Expanded: текст переносится на новую строку на узком экране.
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

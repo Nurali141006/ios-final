@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 import '../utils/formatters.dart';
 
-/// Рейтинг: ★ 4.1 (259)
 class RatingView extends StatelessWidget {
   final Rating rating;
   final bool large;
@@ -25,7 +24,6 @@ class RatingView extends StatelessWidget {
           style: style?.copyWith(fontWeight: FontWeight.w600),
         ),
         const SizedBox(width: 4),
-        // Flexible: в узкой карточке число отзывов обрежется, а не вылезет.
         Flexible(
           child: Text(
             large

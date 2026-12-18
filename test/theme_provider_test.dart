@@ -19,7 +19,7 @@ void main() {
     theme.addListener(() => notified++);
 
     theme.setThemeMode(ThemeMode.dark);
-    theme.setThemeMode(ThemeMode.dark); // то же значение — без уведомления
+    theme.setThemeMode(ThemeMode.dark);
 
     expect(theme.themeMode, ThemeMode.dark);
     expect(notified, 1);
@@ -31,7 +31,6 @@ void main() {
 
     ThemeProvider(storage: storage).setThemeMode(ThemeMode.dark);
 
-    // «Перезапуск»: читаем тему с диска, как в main().
     expect(storage.loadThemeMode(), ThemeMode.dark);
   });
 }

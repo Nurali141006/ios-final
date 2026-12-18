@@ -3,11 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 import 'product_image.dart';
 
-/// Карусель фотографий товара: листается пальцем (PageView),
-/// снизу точки — какое фото сейчас открыто.
-///
-/// Первое фото обёрнуто в Hero, поэтому картинка из карточки каталога
-/// «перелетает» именно на него.
 class ProductGallery extends StatefulWidget {
   final Product product;
 
@@ -44,7 +39,6 @@ class _ProductGalleryState extends State<ProductGallery> {
             padding: const EdgeInsets.all(28),
           ),
         ),
-        // Точки показываем, только если фото больше одного.
         if (photos.length > 1)
           Positioned(
             left: 0,
@@ -74,7 +68,6 @@ class _PageDots extends StatelessWidget {
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             margin: const EdgeInsets.symmetric(horizontal: 3),
-            // Активная точка — вытянутая «таблетка».
             width: i == current ? 18 : 7,
             height: 7,
             decoration: BoxDecoration(

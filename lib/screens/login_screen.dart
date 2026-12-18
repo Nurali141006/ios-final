@@ -4,8 +4,6 @@ import 'package:provider/provider.dart';
 
 import '../providers/auth_provider.dart';
 
-/// Экран входа. После успешного входа возвращает туда, откуда открыли
-/// (например, в корзину к оформлению заказа).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -14,7 +12,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // Тестовый аккаунт DummyJSON (https://dummyjson.com/users).
   static const String _demoUsername = 'emilys';
   static const String _demoPassword = 'emilyspass';
 
@@ -37,7 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    // Сначала проверка полей на клиенте — без запроса к серверу.
     if (!_formKey.currentState!.validate()) return;
     FocusScope.of(context).unfocus();
 
@@ -47,7 +43,6 @@ class _LoginScreenState extends State<LoginScreen> {
       _passwordController.text,
     );
 
-    // После await экран мог закрыться — проверяем mounted.
     if (!success || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('Добро пожаловать, ${auth.username}!')),
@@ -66,11 +61,9 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Вход')),
       body: Center(
-        // Прокрутка: при открытой клавиатуре форма не помещается по высоте.
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
-            // На планшете форма не растягивается на всю ширину.
             constraints: const BoxConstraints(maxWidth: 400),
             child: Form(
               key: _formKey,

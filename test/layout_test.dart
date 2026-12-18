@@ -6,10 +6,6 @@ import 'package:final_project/providers/cart_provider.dart';
 
 import 'helpers/test_app.dart';
 
-/// Проверка «нет RenderFlex overflow»: открываем каждый экран на маленьком
-/// телефоне и в альбомной ориентации. Overflow во Flutter-тестах — это
-/// ошибка, поэтому тест упадёт, если что-то не помещается.
-
 const _screens = [
   '/',
   '/product/1',
@@ -25,7 +21,6 @@ const _sizes = {
   'tablet 1024×768': Size(1024, 768),
 };
 
-/// Корзина с 6 товарами: видны и подарок, и зачёркнутая цена.
 CartProvider _filledCart() {
   final cart = CartProvider();
   const product = Product(
@@ -58,7 +53,6 @@ void main() {
 
           await pumpTestApp(tester, screen, cart: _filledCart());
 
-          // Если была ошибка вёрстки (overflow), она окажется здесь.
           expect(tester.takeException(), isNull);
         });
       }

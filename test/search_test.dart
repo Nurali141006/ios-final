@@ -84,11 +84,9 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'shirt');
 
-    // Пауза ещё не прошла — фильтр не применён.
     await tester.pump(const Duration(milliseconds: 200));
     expect(provider.searchQuery, '');
 
-    // После debounce-задержки запрос попал в провайдер.
     await tester.pump(SearchField.debounceDuration);
     expect(provider.searchQuery, 'shirt');
     expect(provider.visibleProducts.map((p) => p.id), [2]);

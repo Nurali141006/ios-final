@@ -4,8 +4,6 @@ import 'package:provider/provider.dart';
 import '../models/product.dart';
 import '../providers/favorites_provider.dart';
 
-/// Кнопка-сердечко «в избранное».
-/// [onImage] — круглая белая подложка, чтобы сердце было видно поверх фото.
 class FavoriteButton extends StatelessWidget {
   final Product product;
   final bool onImage;
@@ -31,14 +29,12 @@ class FavoriteButton extends StatelessWidget {
             )
           : null,
       onPressed: () => context.read<FavoritesProvider>().toggle(product),
-      // AnimatedSwitcher: при смене иконки сердце «пульсирует».
       icon: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
         transitionBuilder: (child, animation) =>
             ScaleTransition(scale: animation, child: child),
         child: Icon(
           isFavorite ? Icons.favorite : Icons.favorite_border,
-          // key нужен, чтобы AnimatedSwitcher понял, что иконка сменилась.
           key: ValueKey(isFavorite),
           color: isFavorite
               ? Colors.redAccent

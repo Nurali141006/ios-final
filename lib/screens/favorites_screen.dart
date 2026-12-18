@@ -6,7 +6,6 @@ import '../providers/favorites_provider.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/product_sliver_grid.dart';
 
-/// Избранные товары. Хранятся на диске, поэтому доступны и без интернета.
 class FavoritesScreen extends StatelessWidget {
   const FavoritesScreen({super.key});
 
@@ -28,7 +27,6 @@ class FavoritesScreen extends StatelessWidget {
               slivers: [
                 ProductSliverGrid(
                   products: favorites,
-                  // Товар открывается внутри вкладки «Избранное».
                   onProductTap: (product) =>
                       context.push('/favorites/product/${product.id}'),
                 ),

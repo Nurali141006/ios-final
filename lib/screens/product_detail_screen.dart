@@ -15,12 +15,6 @@ import '../widgets/product_gallery.dart';
 import '../widgets/quantity_stepper.dart';
 import '../widgets/rating_view.dart';
 
-/// Экран товара. Получает только id из адреса `/product/:id`,
-/// а сам товар берёт из ProductsProvider (или из избранного).
-///
-/// Так экран работает и при deep link `narxoz://store/product/83`:
-/// если приложение только что запустилось и каталог ещё грузится,
-/// показываем спиннер, а когда товары придут — сам товар.
 class ProductDetailScreen extends StatelessWidget {
   final int? productId;
 
@@ -32,15 +26,12 @@ class ProductDetailScreen extends StatelessWidget {
     final favorites = context.watch<FavoritesProvider>();
     final id = productId;
 
-    // Избранное хранится на диске, поэтому товар из избранного
-    // откроется даже без интернета.
     final product = id == null
         ? null
         : provider.findById(id) ?? favorites.findById(id);
 
     if (product != null) return _ProductDetailView(product: product);
 
-    // Товара пока нет — смотрим, почему.
     final Widget body = switch (provider.status) {
       ProductsStatus.initial || ProductsStatus.loading => const Center(
         child: CircularProgressIndicator(),
@@ -49,7 +40,6 @@ class ProductDetailScreen extends StatelessWidget {
         message: provider.errorMessage ?? 'Что-то пошло не так.',
         onRetry: () => context.read<ProductsProvider>().loadProducts(),
       ),
-      // Каталог загружен, но такого id нет (или ссылка битая).
       ProductsStatus.success => EmptyState(
         icon: Icons.search_off_rounded,
         title: 'Товар не найден',
@@ -63,13 +53,11 @@ class ProductDetailScreen extends StatelessWidget {
   }
 }
 
-/// Сам экран товара: карусель фото (PageView + Hero), цена, рейтинг, акция, описание.
 class _ProductDetailView extends StatelessWidget {
   final Product product;
 
   const _ProductDetailView({required this.product});
 
-  /// Ширина, начиная с которой картинка и текст встают в две колонки.
   static const double _wideBreakpoint = 600;
 
   @override
@@ -82,8 +70,6 @@ class _ProductDetailView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(actions: [FavoriteButton(product: product)]),
       bottomNavigationBar: _AddToCartBar(product: product),
-      // LayoutBuilder даёт доступную ширину, и мы выбираем раскладку:
-      // узкий экран — колонка, широкий (планшет/альбомная) — две колонки.
       body: LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth >= _wideBreakpoint) {
@@ -97,7 +83,6 @@ class _ProductDetailView extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  // Текст прокручивается отдельно, если не помещается по высоте.
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(16),
                     child: _ProductInfo(product: product),
@@ -112,8 +97,6 @@ class _ProductDetailView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Квадрат во всю ширину: высота картинки зависит от экрана,
-                // а не задана числом, которое на маленьком телефоне не влезет.
                 AspectRatio(aspectRatio: 1, child: image),
                 const SizedBox(height: 20),
                 _ProductInfo(product: product),
@@ -126,8 +109,6 @@ class _ProductDetailView extends StatelessWidget {
   }
 }
 
-/// Нижняя панель: кнопка «В корзину» или, если товар уже добавлен,
-/// переключатель количества и переход в корзину.
 class _AddToCartBar extends StatelessWidget {
   final Product product;
 
@@ -135,7 +116,6 @@ class _AddToCartBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Следим только за количеством этого товара.
     final quantity = context.select<CartProvider, int>(
       (cart) => cart.quantityOf(product.id),
     );
@@ -174,7 +154,6 @@ class _AddToCartBar extends StatelessWidget {
                         style: FilledButton.styleFrom(
                           minimumSize: const Size.fromHeight(52),
                         ),
-                        // go: переключаемся на вкладку «Корзина».
                         onPressed: () => context.go('/cart'),
                         icon: const Icon(Icons.shopping_bag_outlined),
                         label: const Text('Корзина'),
@@ -188,7 +167,6 @@ class _AddToCartBar extends StatelessWidget {
   }
 }
 
-/// Текстовая часть: категория, название, рейтинг, цена, акция, описание.
 class _ProductInfo extends StatelessWidget {
   final Product product;
 
@@ -203,7 +181,6 @@ class _ProductInfo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Метка категории.
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
@@ -226,8 +203,6 @@ class _ProductInfo extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        // Wrap вместо Row: если цена и рейтинг не помещаются в строку
-        // (узкий экран, крупный шрифт), рейтинг переносится вниз.
         Wrap(
           spacing: 16,
           runSpacing: 8,
@@ -244,7 +219,6 @@ class _ProductInfo extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        // Напоминание об акции.
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(

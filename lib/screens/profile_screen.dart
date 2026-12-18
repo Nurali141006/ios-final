@@ -8,7 +8,6 @@ import '../providers/cart_provider.dart';
 import '../providers/favorites_provider.dart';
 import '../providers/theme_provider.dart';
 
-/// Профиль: аккаунт, статистика, выбор темы, акции.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -60,7 +59,6 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-/// Аватар, имя и кнопка входа / выхода.
 class _AccountCard extends StatelessWidget {
   const _AccountCard();
 
@@ -137,7 +135,6 @@ class _AccountCard extends StatelessWidget {
   }
 }
 
-/// Две плитки: сколько в избранном и в корзине. Нажатие открывает вкладку.
 class _StatsRow extends StatelessWidget {
   const _StatsRow();
 
@@ -222,7 +219,6 @@ class _StatTile extends StatelessWidget {
   }
 }
 
-/// Выбор темы: светлая / как в системе / тёмная.
 class _ThemeCard extends StatelessWidget {
   const _ThemeCard();
 

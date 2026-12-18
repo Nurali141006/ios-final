@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Универсальная заглушка: иконка в круге, заголовок, пояснение и кнопка.
-/// Используется для пустой корзины, пустого избранного, «не найдено»
-/// и ошибок загрузки — поэтому все такие экраны выглядят одинаково.
 class EmptyState extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -11,7 +8,6 @@ class EmptyState extends StatelessWidget {
   final IconData? actionIcon;
   final VoidCallback? onAction;
 
-  /// Цвет круга: обычный или «ошибочный».
   final bool isError;
 
   const EmptyState({
@@ -31,8 +27,6 @@ class EmptyState extends StatelessWidget {
     final scheme = theme.colorScheme;
 
     return Center(
-      // Прокрутка: в альбомной ориентации содержимое может не поместиться
-      // по высоте — тогда оно прокручивается, а не вызывает overflow.
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
         child: ConstrainedBox(

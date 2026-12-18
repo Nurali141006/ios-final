@@ -36,14 +36,12 @@ void main() {
     await pumpTestApp(tester, '/');
     expect(find.text('Купи 5 — плати за 4'), findsOneWidget);
 
-    // Тестовый экран 800×600 — сначала прокручиваем к кнопке.
     final addButton = find.byIcon(Icons.add_shopping_cart).first;
     await tester.ensureVisible(addButton);
     await tester.pump();
     await tester.tap(addButton);
     await tester.pump();
 
-    // Переходим на вкладку «Корзина» в нижней навигации.
     await tester.tap(
       find.descendant(
         of: find.byType(NavigationBar),

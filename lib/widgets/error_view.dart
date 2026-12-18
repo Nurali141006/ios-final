@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'empty_state.dart';
 
-/// Экран ошибки загрузки с кнопкой «Повторить».
 class ErrorView extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;

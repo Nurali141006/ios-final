@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../services/api_service.dart';
 import '../services/secure_storage_service.dart';
 
-/// Состояние входа пользователя.
 class AuthProvider extends ChangeNotifier {
   final ApiService _api;
   final SecureStorageService _secureStorage;
@@ -12,8 +11,6 @@ class AuthProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
 
-  /// [initialSession] читается из защищённого хранилища в main()
-  /// до runApp(), поэтому после перезапуска пользователь уже вошёл.
   AuthProvider({
     ApiService? api,
     SecureStorageService? secureStorage,
@@ -28,7 +25,6 @@ class AuthProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
 
-  /// Возвращает true, если вход успешен.
   Future<bool> login(String username, String password) async {
     if (_isLoading) return false;
 
@@ -46,11 +42,9 @@ class AuthProvider extends ChangeNotifier {
       _errorMessage = e.message;
       return false;
     } catch (_) {
-      // Например, ошибка записи в защищённое хранилище.
       _errorMessage = 'Не удалось сохранить вход. Попробуйте ещё раз.';
       return false;
     } finally {
-      // finally выполняется в любом случае — спиннер не зависнет.
       _isLoading = false;
       notifyListeners();
     }
@@ -62,7 +56,6 @@ class AuthProvider extends ChangeNotifier {
     await _secureStorage.clearSession();
   }
 
-  /// Убрать старую ошибку, когда пользователь начал вводить заново.
   void clearError() {
     if (_errorMessage == null) return;
     _errorMessage = null;

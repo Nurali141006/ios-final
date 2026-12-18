@@ -4,7 +4,6 @@ import 'package:final_project/models/product.dart';
 
 void main() {
   group('Product.fromJson', () {
-    // Товар в том виде, как его отдаёт https://dummyjson.com/products
     Map<String, dynamic> json(Object price) => {
       'id': 1,
       'title': 'Jacket',

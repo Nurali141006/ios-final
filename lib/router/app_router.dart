@@ -10,26 +10,6 @@ import '../screens/product_detail_screen.dart';
 import '../screens/profile_screen.dart';
 import '../widgets/empty_state.dart';
 
-/// Все маршруты приложения в одном месте.
-///
-///   ┌ нижняя навигация (StatefulShellRoute) ───────────────┐
-///   │ /                     → каталог                      │
-///   │ /product/:id          → товар (внутри вкладки)       │
-///   │ /favorites            → избранное                    │
-///   │ /favorites/product/:id→ товар (внутри вкладки)       │
-///   │ /cart                 → корзина                      │
-///   │ /profile              → профиль                      │
-///   └──────────────────────────────────────────────────────┘
-///   /login                  → вход (поверх нижней навигации)
-///
-/// Deep link `narxoz://store/product/83`: Android/iOS передают ссылку
-/// во Flutter, GoRouter берёт из неё путь `/product/83` и открывает
-/// товар во вкладке «Каталог». Под ним лежит каталог, поэтому кнопка
-/// «Назад» работает. Схема `narxoz` и хост `store` заданы
-/// в AndroidManifest.xml и Info.plist.
-///
-/// Экран товара вложен в вкладки (а не открыт поверх них), чтобы
-/// Hero-анимация работала: Hero летает только внутри одного Navigator.
 GoRouter createRouter({String initialLocation = '/'}) {
   return GoRouter(
     initialLocation: initialLocation,
@@ -74,10 +54,8 @@ GoRouter createRouter({String initialLocation = '/'}) {
           ),
         ],
       ),
-      // Вне нижней навигации: экран входа открывается поверх всего.
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
     ],
-    // Неизвестный адрес (например, narxoz://store/abc) — не падаем.
     errorBuilder: (context, state) => Scaffold(
       appBar: AppBar(),
       body: EmptyState(
@@ -90,15 +68,11 @@ GoRouter createRouter({String initialLocation = '/'}) {
   );
 }
 
-/// Маршрут товара `product/:id` — вкладывается в каталог и в избранное.
 GoRoute _productRoute() => GoRoute(
   path: 'product/:id',
   builder: (context, state) => ProductDetailScreen(
-    // tryParse: при ссылке вида /product/abc получим null
-    // и покажем «Товар не найден», а не упадём.
     productId: int.tryParse(state.pathParameters['id'] ?? ''),
   ),
 );
 
-/// Роутер приложения. Создаётся один раз.
 final GoRouter appRouter = createRouter();

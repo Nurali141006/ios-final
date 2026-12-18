@@ -12,15 +12,11 @@ import 'services/storage_service.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
-  // Нужно перед любыми обращениями к плагинам до runApp().
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Читаем сохранённые данные с диска ДО запуска UI:
-  // первый кадр уже в нужной теме, с корзиной и избранным.
   final storage = await StorageService.create();
   final themeMode = storage.loadThemeMode();
 
-  // Токен — из зашифрованного хранилища (Keychain / Keystore).
   final secureStorage = SecureStorageService();
   final session = await secureStorage.readSession();
 
@@ -50,7 +46,6 @@ class ShopApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Провайдеры создаются над MaterialApp, поэтому доступны на всех экранах.
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(
@@ -63,7 +58,6 @@ class ShopApp extends StatelessWidget {
             initialSession: initialSession,
           ),
         ),
-        // Сразу запускаем загрузку каталога при создании провайдера.
         ChangeNotifierProvider(
           create: (_) => ProductsProvider()..loadProducts(),
         ),
@@ -83,8 +77,6 @@ class ShopApp extends StatelessWidget {
   }
 }
 
-/// Отдельный виджет, потому что context внутри ShopApp.build находится
-/// ВЫШЕ MultiProvider и не видит ThemeProvider. Здесь context уже ниже.
 class _ShopMaterialApp extends StatelessWidget {
   const _ShopMaterialApp();
 

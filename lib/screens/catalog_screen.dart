@@ -10,14 +10,11 @@ import '../widgets/product_sliver_grid.dart';
 import '../widgets/promo_banner.dart';
 import '../widgets/search_field.dart';
 
-/// Главный экран: каталог товаров.
-/// Показывает одно из трёх состояний: загрузка → список → ошибка с Retry.
 class CatalogScreen extends StatelessWidget {
   const CatalogScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // watch в build: экран перестраивается при каждом notifyListeners().
     final provider = context.watch<ProductsProvider>();
     final scheme = Theme.of(context).colorScheme;
 
@@ -28,8 +25,6 @@ class CatalogScreen extends StatelessWidget {
           children: [
             Icon(Icons.shopping_bag, color: scheme.primary),
             const SizedBox(width: 8),
-            // Flexible: на узком экране с крупным шрифтом заголовок
-            // обрежется многоточием, а не вылезет за край.
             const Flexible(
               child: Text('Clothing Store', overflow: TextOverflow.ellipsis),
             ),
@@ -42,7 +37,6 @@ class CatalogScreen extends StatelessWidget {
         ),
         ProductsStatus.error => ErrorView(
           message: provider.errorMessage ?? 'Что-то пошло не так.',
-          // read в обработчике: нам нужен только вызов метода, без подписки.
           onRetry: () => context.read<ProductsProvider>().loadProducts(),
         ),
         ProductsStatus.success => _CatalogContent(provider: provider),
@@ -51,9 +45,6 @@ class CatalogScreen extends StatelessWidget {
   }
 }
 
-/// Содержимое каталога: поиск, баннер, фильтры, сортировка и сетка.
-/// Всё в одном CustomScrollView — прокручивается целиком, поэтому
-/// даже на маленьком экране в альбомной ориентации нет overflow.
 class _CatalogContent extends StatelessWidget {
   final ProductsProvider provider;
 
@@ -63,7 +54,6 @@ class _CatalogContent extends StatelessWidget {
     final products = context.read<ProductsProvider>();
     await products.loadProducts();
 
-    // Если обновление не удалось, список остаётся, а ошибку показываем снизу.
     if (!context.mounted || products.errorMessage == null) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(products.errorMessage!)));
@@ -78,14 +68,12 @@ class _CatalogContent extends StatelessWidget {
       onRefresh: () => _onRefresh(context),
       child: CustomScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
-        // Прокрутка списка прячет клавиатуру.
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           const SliverPadding(
             padding: EdgeInsets.fromLTRB(16, 4, 16, 0),
             sliver: SliverToBoxAdapter(child: SearchField()),
           ),
-          // Во время поиска баннер скрываем, чтобы результаты были выше.
           if (!isSearching)
             const SliverPadding(
               padding: EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -99,7 +87,6 @@ class _CatalogContent extends StatelessWidget {
             ),
           ),
           if (products.isEmpty)
-            // Занимает оставшуюся высоту, чтобы заглушка была по центру.
             SliverFillRemaining(
               hasScrollBody: false,
               child: EmptyState(
@@ -121,7 +108,6 @@ class _CatalogContent extends StatelessWidget {
   }
 }
 
-/// Чипы категорий: Все / Рубашки / Топы / Платья / ...
 class _CategoryChips extends StatelessWidget {
   final ProductsProvider provider;
 
@@ -131,7 +117,6 @@ class _CategoryChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final selected = provider.category;
 
-    // Горизонтальная прокрутка: если чипов много, они не вылезут за экран.
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
@@ -158,7 +143,6 @@ class _CategoryChips extends StatelessWidget {
   }
 }
 
-/// Строка «N товаров» + меню сортировки.
 class _SortRow extends StatelessWidget {
   final ProductsProvider provider;
   final int count;

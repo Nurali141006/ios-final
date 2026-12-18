@@ -55,7 +55,6 @@ void main() {
     before.add(_product(1, 10));
     before.add(_product(2, 5.5));
 
-    // «Перезапуск»: новый провайдер читает корзину с диска.
     final after = CartProvider(
       storage: storage,
       initialItems: storage.loadCart(),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Кнопки «− количество +». Сам ничего не хранит:
-/// количество и действия приходят снаружи (из CartProvider).
 class QuantityStepper extends StatelessWidget {
   final int quantity;
   final VoidCallback onIncrease;
@@ -25,7 +23,6 @@ class QuantityStepper extends StatelessWidget {
           onPressed: onDecrease,
           icon: Icon(quantity <= 1 ? Icons.delete_outline : Icons.remove),
         ),
-        // Минимальная ширина, чтобы кнопки не прыгали при смене 9 → 10.
         ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 32),
           child: Text(

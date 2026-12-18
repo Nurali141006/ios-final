@@ -5,11 +5,6 @@ import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../providers/favorites_provider.dart';
 
-/// Каркас с нижней навигацией: Каталог / Избранное / Корзина / Профиль.
-///
-/// [navigationShell] от GoRouter (StatefulShellRoute) хранит отдельный стек
-/// экранов для каждой вкладки: если открыть товар в каталоге, перейти
-/// в корзину и вернуться — товар останется открытым.
 class MainShell extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
@@ -18,14 +13,12 @@ class MainShell extends StatelessWidget {
   void _onTabSelected(int index) {
     navigationShell.goBranch(
       index,
-      // Повторное нажатие на текущую вкладку возвращает к её началу.
       initialLocation: index == navigationShell.currentIndex,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    // select: значки перерисуются, только когда изменятся эти числа.
     final cartCount = context.select<CartProvider, int>(
       (cart) => cart.totalCount,
     );

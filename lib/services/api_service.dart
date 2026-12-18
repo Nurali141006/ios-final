@@ -5,7 +5,6 @@ import 'package:http/http.dart' as http;
 
 import '../models/product.dart';
 
-/// Ошибка при работе с API. Текст [message] можно показывать пользователю.
 class ApiException implements Exception {
   final String message;
 
@@ -18,8 +17,6 @@ class ApiException implements Exception {
 class ApiService {
   static const String _baseUrl = 'https://dummyjson.com';
 
-  /// Категории DummyJSON, которые показываем в магазине одежды.
-  /// Порядок здесь = порядок чипов в каталоге.
   static const List<String> clothingCategories = [
     'mens-shirts',
     'tops',
@@ -29,8 +26,6 @@ class ApiService {
     'womens-bags',
   ];
 
-  /// Поля, которые нужны приложению. Без `select` API вернёт ещё
-  /// габариты, штрихкоды и т.п. — лишние килобайты.
   static const String _fields =
       'title,price,description,category,rating,reviews,thumbnail,images';
   static const Duration _timeout = Duration(seconds: 10);
@@ -65,7 +60,6 @@ class ApiService {
     }
 
     try {
-      // DummyJSON отдаёт токен в поле accessToken.
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       return data['accessToken'] as String;
     } catch (_) {
@@ -74,8 +68,6 @@ class ApiService {
   }
 
   Future<List<Product>> fetchProducts() async {
-    // limit=0 — все товары одним запросом (их около 200),
-    // дальше оставляем только одежду.
     final uri = Uri.parse('$_baseUrl/products?limit=0&select=$_fields');
 
     final http.Response response;
@@ -92,7 +84,6 @@ class ApiService {
     }
 
     try {
-      // Ответ: {"products": [...], "total": 194, "skip": 0, "limit": 194}
       final data = jsonDecode(response.body) as Map<String, dynamic>;
       final items = data['products'] as List<dynamic>;
       return items

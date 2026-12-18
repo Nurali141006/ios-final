@@ -10,18 +10,14 @@ import '../widgets/empty_state.dart';
 import '../widgets/promo_progress_card.dart';
 import '../widgets/quantity_stepper.dart';
 
-/// Экран корзины: прогресс акции, позиции, итоги и оформление заказа.
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
   Future<void> _checkout(BuildContext context) async {
     final auth = context.read<AuthProvider>();
 
-    // Оформить заказ может только вошедший пользователь.
-    // push возвращает Future, который завершится, когда экран входа закроется.
     if (!auth.isLoggedIn) {
       await context.push('/login');
-      // Вернулись без входа (нажали «Назад») — ничего не делаем.
       if (!context.mounted || !auth.isLoggedIn) return;
     }
 
@@ -123,7 +119,6 @@ class CartScreen extends StatelessWidget {
   }
 }
 
-/// Позиция корзины. Свайп влево удаляет её.
 class _CartItemTile extends StatelessWidget {
   final CartItem item;
   final int freeUnits;
@@ -174,8 +169,6 @@ class _CartItemTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              // Expanded: текст берёт оставшуюся ширину и переносится,
-              // а не выталкивает кнопки за край экрана.
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,7 +222,6 @@ class _CartItemTile extends StatelessWidget {
   }
 }
 
-/// Метка «N шт. в подарок».
 class _GiftLabel extends StatelessWidget {
   final int freeUnits;
 
@@ -266,7 +258,6 @@ class _GiftLabel extends StatelessWidget {
   }
 }
 
-/// Цена позиции. Если есть подарок — старая цена зачёркнута.
 class _LinePrice extends StatelessWidget {
   final double fullPrice;
   final double paidPrice;
@@ -278,7 +269,6 @@ class _LinePrice extends StatelessWidget {
     final theme = Theme.of(context);
     final hasDiscount = paidPrice < fullPrice;
 
-    // FittedBox: на узком экране цена уменьшится, а не вылезет за край.
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.centerRight,
@@ -305,7 +295,6 @@ class _LinePrice extends StatelessWidget {
   }
 }
 
-/// Подробные итоги: товары, скидка, к оплате.
 class _SummaryCard extends StatelessWidget {
   final CartProvider cart;
 
@@ -379,7 +368,6 @@ class _SummaryRow extends StatelessWidget {
   }
 }
 
-/// Нижняя панель: сумма к оплате и кнопка «Оформить».
 class _CheckoutBar extends StatelessWidget {
   final CartProvider cart;
   final VoidCallback onCheckout;

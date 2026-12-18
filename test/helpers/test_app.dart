@@ -15,8 +15,6 @@ import 'package:final_project/router/app_router.dart';
 import 'package:final_project/services/api_service.dart';
 import 'package:final_project/theme/app_theme.dart';
 
-/// Фейковый сервер: вместо интернета сразу отвечает тремя товарами
-/// в формате DummyJSON: {"products": [...]}.
 final fakeClient = MockClient((request) async {
   return http.Response(
     jsonEncode({
@@ -58,15 +56,12 @@ final fakeClient = MockClient((request) async {
   );
 });
 
-/// Запускает приложение с фейковым API на адресе [location].
-/// [cart] — можно передать заранее заполненную корзину.
 Future<void> pumpTestApp(
   WidgetTester tester,
   String location, {
   CartProvider? cart,
   ThemeMode themeMode = ThemeMode.light,
 }) async {
-  // Новый роутер на каждый тест, чтобы состояние не переходило между тестами.
   final router = createRouter(initialLocation: location);
   await tester.pumpWidget(
     MultiProvider(
@@ -94,8 +89,6 @@ Future<void> pumpTestApp(
   await settle(tester);
 }
 
-/// Несколько кадров: дождаться ответа фейкового API и перестройки.
-/// (pumpAndSettle не подходит — спиннеры крутятся бесконечно.)
 Future<void> settle(WidgetTester tester) async {
   for (var i = 0; i < 5; i++) {
     await tester.pump(const Duration(milliseconds: 100));

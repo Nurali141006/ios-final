@@ -31,9 +31,9 @@ void main() {
 
     test('5 items — the cheapest one is free', () {
       final promo = CartPromotion.calculate([
-        _item(1, 50, 2), // 2 × $50
-        _item(2, 10, 1), // 1 × $10 — самый дешёвый
-        _item(3, 30, 2), // 2 × $30
+        _item(1, 50, 2),
+        _item(2, 10, 1),
+        _item(3, 30, 2),
       ]);
 
       expect(promo.freeUnits, 1);
@@ -45,7 +45,7 @@ void main() {
     test('10 items — two cheapest units are free', () {
       final promo = CartPromotion.calculate([
         _item(1, 20, 1),
-        _item(2, 5, 3), // три самые дешёвые штуки, бесплатны две
+        _item(2, 5, 3),
         _item(3, 40, 6),
       ]);
 
@@ -73,7 +73,7 @@ void main() {
     }
     expect(cart.discount, 0);
 
-    cart.add(cheap); // пятый товар — самый дешёвый, он и бесплатный
+    cart.add(cheap);
 
     expect(cart.subtotal, 410);
     expect(cart.discount, 10);

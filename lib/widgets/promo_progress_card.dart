@@ -3,8 +3,6 @@ import 'package:flutter/material.dart';
 import '../models/cart_promotion.dart';
 import '../utils/formatters.dart';
 
-/// Карточка в корзине: сколько осталось до бесплатного товара
-/// и сколько уже сэкономлено.
 class PromoProgressCard extends StatelessWidget {
   final CartPromotion promotion;
 
@@ -58,7 +56,6 @@ class PromoProgressCard extends StatelessWidget {
             const SizedBox(height: 6),
             Text(subtitle, style: theme.textTheme.bodySmall),
             const SizedBox(height: 12),
-            // Полоска прогресса до следующего подарка.
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: LinearProgressIndicator(
