@@ -7,14 +7,11 @@ Products are loaded from the public REST API [DummyJSON](https://dummyjson.com)
 
 > The app's interface is in Russian.
 
-<!--
-Screenshots: put the files into docs/screenshots/ and uncomment this block.
+## Screenshots
 
-| Catalog | Product | Cart | Dark theme |
-|---|---|---|---|
+| Catalog                           | Product | Cart | Dark theme |
+|-----------------------------------|---|---|---|
 | ![](docs/screenshots/catalog.png) | ![](docs/screenshots/product.png) | ![](docs/screenshots/cart.png) | ![](docs/screenshots/dark.png) |
--->
-
 ## Features
 
 ### 🎁 "Buy 5 — Pay for 4" promotion
